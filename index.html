@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday, Kim</title>
+<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.6 'Patrick Hand',cursive;color:#eef4ff;min-height:100vh;background-color:#101d42;background-image:repeating-linear-gradient(45deg,#5b86d622 0 22px,transparent 22px 60px),repeating-linear-gradient(-45deg,#5b86d622 0 22px,transparent 22px 60px)}
+h1,h2{font-family:'La Belle Aurore',cursive;font-weight:400;text-align:center}
+.lace{height:34px;background:radial-gradient(circle at 50% 50%,#101d42 3px,transparent 4px) 0 4px/16px 16px,#e8efff;-webkit-mask:linear-gradient(#000 0 0) top/100% 22px no-repeat,radial-gradient(circle 12px at 12px 0,#000 98%,transparent) 0 22px/24px 12px repeat-x}
+section{display:none;min-height:90vh;padding:24px 16px 90px;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+section.on{display:flex}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible{outline:3px solid #9cc4ff}
+.env{position:relative;width:min(92vw,420px);height:270px;margin-top:150px}
+.env i{position:absolute;inset:0;background:#3a5488;border-radius:8px}
+.env .front{z-index:3;background:#4a68a3;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{z-index:4;background:#5676b5;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.6s}
+#seal{position:absolute;z-index:5;left:calc(50% - 34px);top:120px;width:68px;height:68px;border-radius:50%;background:#b9d3ff;color:#1b3270;font-size:30px;box-shadow:0 0 0 6px #8fb0ea}
+#card{position:absolute;z-index:2;left:7%;width:86%;top:20px;height:230px;background:#fff;color:#142a66;border-radius:6px;transition:1s .5s;padding:6px}
+#card img{height:150px;mix-blend-mode:multiply}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open #seal{display:none}
+.open #card{top:-150px;z-index:6}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:24px}
+.heart{width:150px;height:140px;background:#fff;display:grid;place-items:center;transition:.2s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30' preserveAspectRatio='none'%3E%3Cpath d='M16 30C-12 12 6-9 16 6C26-9 44 12 16 30Z'/%3E%3C/svg%3E") center/100% 100%}
+.heart:hover{transform:scale(1.08)}
+.heart img{max-width:58%;max-height:62%;mix-blend-mode:multiply}
+.strip{width:190px;background:#e8efff;padding:10px;display:grid;gap:8px}
+.strip img{width:100%;height:150px;object-fit:cover}
+.stamps{display:grid;grid-template-columns:repeat(2,minmax(0,160px));gap:14px}
+.stamps img{width:100%;aspect-ratio:4/5;object-fit:cover;border:7px dotted #e8efff;background:#e8efff;transform:rotate(-4deg)}
+.stamps img:nth-child(even){transform:rotate(4deg)}
+.disc{width:230px;height:230px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+iframe{width:min(94vw,560px);aspect-ratio:16/9;border:8px solid #4a68a3;border-radius:14px}
+a{color:#b9d3ff}
+#cake{width:220px;padding-top:60px;position:relative}
+.tier{height:100px;background:#dbe8ff;border-radius:14px;border-top:22px solid #7fa8ee}
+.candles{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:center;gap:26px}
+.candles b{width:10px;height:52px;background:#9cc4ff;position:relative}
+.candles b:before{content:'';position:absolute;top:-22px;left:-3px;width:16px;height:22px;border-radius:50%;background:#ffd866;box-shadow:0 0 14px #ffd866}
+.out b:before{display:none}
+.paper{background:#f5f8ff;color:#14265a;max-width:520px;padding:28px;border-radius:6px}
+.paper p{margin-top:14px}
+.frame{width:min(80vw,280px);border:10px solid #e8efff}
+#home{position:fixed;right:16px;bottom:16px;background:#b9d3ff;color:#142a66;border-radius:30px;padding:8px 18px;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="lace"></div>
+
+<section id="start" class="on">
+ <div class="env" id="env"><i></i>
+  <button id="card" aria-label="Open your gift"><h2>Happy Birthday, Kim</h2><img src="images/snoopy-card.png" alt="Snoopy holding a cake"></button>
+  <i class="front"></i><i class="flap"></i><button id="seal" aria-label="Open envelope">♡</button>
+ </div>
+ <p id="hint">Tap the seal</p>
+</section>
+
+<section id="menu"><h1>For you, Kim</h1>
+ <div class="row">
+  <button class="heart" data-go="photos" aria-label="Photos"><img src="images/snoopy-camera.png" alt=""></button>
+  <button class="heart" data-go="song" aria-label="Song and cake"><img src="images/snoopy-music.png" alt=""></button>
+  <button class="heart" data-go="note" aria-label="Letter"><img src="images/snoopy-letter.png" alt=""></button>
+ </div><p>Click each heart</p>
+</section>
+
+<section id="photos"><h1>Pretty pics for you</h1>
+ <div class="row">
+  <div class="strip"><img src="images/photo01.jpg" alt=""><img src="images/photo10.jpg" alt=""><img src="images/photo09.jpg" alt=""><img src="images/photo07.jpg" alt=""></div>
+  <div class="stamps"><img src="images/photo02.jpg" alt=""><img src="images/photo03.jpg" alt=""><img src="images/photo05.jpg" alt=""><img src="images/photo04.jpg" alt=""><img src="images/photo08.jpg" alt=""><img src="images/photo06.jpg" alt=""><img src="images/photo11.jpg" alt="The moon"></div>
+ </div>
+</section>
+
+<section id="song"><h1>A song for you</h1>
+ <svg class="disc" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#05070f"/><circle cx="100" cy="100" r="34" fill="#5b86d6"/><circle cx="100" cy="100" r="5" fill="#fff"/><path id="p" d="M100 35a65 65 0 1 1-.1 0" fill="none"/><text fill="#fff" font-size="19" font-family="La Belle Aurore,cursive"><textPath href="#p">happy birthday, Kim ♡ happy birthday</textPath></text></svg>
+ <iframe id="yt" data-src="https://www.youtube.com/embed/6W4L2O-JQ-w" title="A song for Kim" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ <a href="https://youtu.be/6W4L2O-JQ-w" target="_blank" rel="noopener">Watch on YouTube</a>
+ <h2>A special cake for you</h2>
+ <button id="cake" aria-label="Blow out the candles"><div class="candles"><b></b><b></b><b></b><b></b></div><div class="tier"></div></button>
+ <p id="wish">Make a wish, then tap the cake</p>
+</section>
+
+<section id="note">
+ <div class="paper"><h1>Happy birthday, Kim!</h1>
+  <p>I'm so happy you're in my life. Talking with you is truly lovely, and even the simplest conversation feels special when it's with you.</p>
+  <p>You have lit up my days during some of the darkest moments of my life. Maybe you don't know how much that meant to me, but I will always be grateful.</p>
+  <p>It makes me so happy to be by your side for one more year, and I hope there are many, many more years I get to spend next to you.</p>
+  <p>I will always support you, whatever you choose to do. You can count on me at any moment. I'll always be here for you.</p>
+  <p>With all my affection ♡</p>
+ </div>
+ <img class="frame" src="images/photo10.jpg" alt="Kim's photo">
+</section>
+
+<button id="home">Back to the hearts</button>
+<script>
+const $=s=>document.querySelector(s);
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+$('#home').style.display=id==='menu'?'none':'block';
+id==='song'?$('#yt').src=$('#yt').dataset.src:$('#yt').removeAttribute('src');scrollTo(0,0)}
+$('#seal').onclick=()=>{$('#env').classList.add('open');$('#hint').textContent='Now tap the card'};
+$('#card').onclick=()=>$('#env').classList.contains('open')&&go('menu');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#home').onclick=()=>go('menu');
+$('#cake').onclick=()=>{$('#cake').classList.add('out');$('#wish').textContent='May all your wishes come true, Kim!'};
+</script></body></html>
